@@ -1,0 +1,166 @@
+.collections {
+  display: grid; grid-template-columns: 5fr 7fr; align-items: stretch;
+  padding-block: clamp(54px, 8svh, var(--gap)); gap: 6vw; border-bottom: 1px solid var(--line)
+}
+.collection-list { display: flex; justify-content: space-between; flex-direction: column; gap: 38px }
+.collection-list .eyebrow { font-size: 13px }
+.category-buttons { display: grid }
+.category-buttons button {
+  display: flex; align-items: center; gap: 1.5vw; letter-spacing: -.055em;
+  padding: clamp(15px,1.38vw,26px) 0; border-bottom: 1px solid var(--line);
+  text-align: left; font-size: clamp(27px,2.7vw,58px); font-weight: 400;
+  color: var(--muted); transition: color .25s, padding .25s
+}
+.category-buttons span { font: 13px var(--nav); letter-spacing: 0; width: 1.3em }
+.category-buttons svg { margin-left: auto; opacity: 0; transform: translateX(-12px); transition: .28s; width: 27px; height: 27px }
+.category-buttons [aria-pressed=true] { color: var(--ink); border-color: var(--ink) }
+.category-buttons [aria-pressed=true] svg { opacity: 1; transform: translateX(0) }
+.collection-list .text-link { margin-bottom: 10px }
+.collection-preview { display: flex; flex-direction: column; gap: 23px; min-width: 0 }
+.collection-main { position: relative; display: block; width: 100%; min-height: clamp(435px,min(42vw,65svh),850px); flex: 1; overflow: hidden; background: #efece5 }
+.collection-main .photo { position: absolute; inset: 0 }
+.collection-main .photo.doors img { object-position: 78% 63% }
+.collection-main .photo.halls { background: #dad9d3 }
+.collection-main .photo.halls img { object-fit: cover; object-position: center 70% }
+.collection-main .photo.bedrooms img { object-position: 60% 50% }
+.collection-main .round, .product-image .round {
+  position: absolute; right: 20px; bottom: 20px; background: var(--ground);
+  border: 0; color: var(--ink)
+}
+.collection-main .round { width: 52px; height: 52px }
+.collection-main:hover .round, .studio-images button:hover .round { transform: scale(1.07) }
+.collection-main:hover .round svg { transform: rotate(45deg) }
+.collection-main svg { transition: transform .4s var(--ease) }
+.collection-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px }
+.finish-label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
+.finish-label button { display: inline-flex; align-items: center; font-weight: 500; gap: 6px; letter-spacing: -.02em }
+.finish-label span, .product-finish > span { color: #686760; font-size: 13px; line-height: 1.35 }
+.swatches { display: flex; align-items: center; flex-wrap: wrap }
+.swatches button { display: grid; place-items: center; width: 42px; height: 44px; flex: none }
+.swatches button span { display: block; background: var(--color); width: 29px; height: 29px; border-radius: 50%; border: 1px solid #0001; outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s, transform .2s }
+.swatches button:hover span { transform: scale(1.08) }
+.swatches button[aria-pressed=true] span { outline-color: var(--ink) }
+.swatches.compact { flex-wrap: nowrap; margin-left: -4px }
+.compact button { width: 26px; height: 32px }
+.compact button span { width: 17px; height: 17px; outline-offset: 2px }
+.catalog { padding-block: var(--gap) }
+.shop-title { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; justify-content: space-between; margin-bottom: clamp(27px,3vw,56px) }
+.shop-title h2 { letter-spacing: -.06em }
+.shop-title sup { vertical-align: top; font: 400 15px var(--nav); margin-left: 9px; letter-spacing: 0; color: var(--muted) }
+.filters { display: flex; align-items: center; gap: clamp(15px,1.75vw,45px); font: 14px var(--nav); flex-wrap: wrap }
+.filters button { white-space: nowrap; color: var(--muted); padding: 8px 0; border-bottom: 1px solid transparent; transition: .25s color }
+.filters button:is(:hover,[aria-pressed=true]) { color: var(--ink) }
+.filters button[aria-pressed=true] { border-color: var(--ink) }
+.product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 48px 1.45vw }
+.product-title { width: 100%; text-align: left; display: block }
+.product-image { position: relative; aspect-ratio: 4/5; width: 100%; background: #eceae5; overflow: hidden }
+.product-image img { transition: transform .8s var(--ease) }
+.product-image .round { width: 40px; height: 40px; bottom: 14px; right: 14px; opacity: 0; transform: translateY(6px); transition: transform .28s, opacity .28s }
+.product-title h3 { font-size: clamp(17px,1.34vw,23px); font-weight: 450; line-height: 1.37; letter-spacing: -.038em; margin-top: 17px }
+.product-title:is(:hover,:focus-visible) .round { transform: none; opacity: 1 }
+.product-title:is(:hover,:focus-visible) img { transform: scale(1.04) }
+.product-finish { margin-top: 5px; display: flex; gap: 2px 12px; flex-wrap: wrap; align-items: center }
+.product-finish > span { font-size: 12px }
+.catalog .more { display: flex; margin: 55px auto 0 }
+dialog {
+  color: var(--ink); background: var(--ground); padding: 0; border-radius: 10px; border: 0;
+  max-height: 90svh; max-width: none; overscroll-behavior: contain; animation: enter .32s var(--ease)
+}
+dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
+.dialog-inside { position: relative }
+.dialog-inside .close, .product-view .round {
+  border: none; background: var(--ground); color: var(--ink); width: 41px; height: 41px;
+  box-shadow: 0 2px 16px #0000000d
+}
+.dialog-inside .close { position: absolute; z-index: 2; top: 15px; right: 15px }
+.product-modal { width: min(92%,1260px) }
+.product-modal .dialog-inside { display: grid; grid-template-columns: 53% 47% }
+.product-view { position: relative; background: #ebe8e1; min-height: min(80vh,770px) }
+.zoom { position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in }
+.zoom .photo img { object-fit: contain }
+.zoom .round { position: absolute; top: 15px; left: 15px }
+.gallery-control { display: flex; align-items: center; position: absolute; bottom: 18px; left: 18px; right: 18px; justify-content: space-between; pointer-events: none }
+.gallery-control .arrows { gap: 7px; pointer-events: auto }
+.gallery-control > span { color: white; font: 12px var(--nav); padding: 6px 14px; border-radius: 30px; background: #28251dc4 }
+.product-info { display: flex; flex-direction: column; align-self: center; padding: clamp(50px,5vh,100px) clamp(30px,4.2vw,80px) }
+.product-info .eyebrow { font-size: 10px; margin-bottom: 17px }
+.product-info h2 { font-size: clamp(32px, 3vw, 55px); margin-bottom: 15px }
+.product-info > p { font-size: 15px; color: #66645e }
+.options { border-top: 1px solid var(--line); padding-top: 21px; margin-top: 26px; font-size: 15px }
+.options > div > span { color: #93918b; margin-inline: 8px }
+.options .swatches { margin: 10px 0 7px -6px }
+.options .note { font-size: 12px; color: #696861; line-height: 1.55; min-height: 3.1em }
+.angle-list { margin-top: 22px; display: flex; gap: 12px }
+.angle-list button { width: min(20%,64px) }
+.options + .angle-list { margin-top: 10px }
+.angle-list img { width: 100%; aspect-ratio: 1; object-fit: cover }
+.angle-list [aria-pressed=true] { outline: 1px solid; outline-offset: 3px }
+.inquiry { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 25px }
+.inquiry .action { width: 100% }
+.inquiry .call { display: inline-flex; align-items: center; gap: 10px; font: 14px var(--nav) }
+.product-modal.full { width: 100%; height: 100dvh; max-height: none; border-radius: 0 }
+.full .dialog-inside { display: block }
+.full .product-view { height: 100dvh; background: #151510 }
+.full .zoom { cursor: zoom-out }
+.full .product-info { display: none }
+@media(max-width:1100px) {
+  .collections { gap: 4vw }
+  .collection-row .swatches button { width: 35px }
+  .collection-row .swatches button span { width: 24px; height: 24px }
+  .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:900px) {
+  .collections { grid-template-columns: minmax(0,4fr) minmax(0,5fr) }
+  .collection-row { flex-direction: column; align-items: flex-start; gap: 5px }
+  .collection-row .swatches { margin-left: -5px }
+  .collection-main { min-height: 360px }
+  .category-buttons button { font-size: 24px }
+  .product-info { padding: 45px 24px 26px }
+  .product-info .action { padding-inline: 14px; font-size: 13px; gap: 12px }
+  .filters { font-size: 13px; gap: 14px }
+}
+@media(max-width:720px) {
+  .collections { display: flex; flex-direction: column; gap: 20px }
+  .collection-list { display: contents }
+  .collection-list .eyebrow { order: -2; font-size: 11px }
+  .collection-preview { order: -1; gap: 15px; scroll-margin-top: 14px }
+  .collection-main { min-height: auto; aspect-ratio: 1 / 1.07; flex: auto }
+  .collection-main .round { height: 42px; width: 42px; right: 13px; bottom: 13px }
+  .collection-row { gap: 6px; flex-direction: row; align-items: center; flex-wrap: wrap }
+  .collection-row .swatches { margin-left: -4px; margin-right: -4px }
+  .collection-row .swatches button { width: clamp(29px,8.4vw,40px) }
+  .collection-row .swatches button span { width: clamp(19px,5.7vw,28px); height: clamp(19px,5.7vw,28px); outline-offset: 2px }
+  .finish-label button { font-size: 14px }
+  .finish-label span { font-size: 12px }
+  .category-buttons button { padding: 15px 0; gap: 14px; font-size: clamp(22px,6.4vw,32px) }
+  .category-buttons button span { font-size: 11px }
+  .category-buttons button svg { width: 21px; height: 21px }
+  .collection-list .text-link { margin: 12px 0 0 }
+  .shop-title { gap: 23px; margin-bottom: 23px }
+  .shop-title sup { font-size: 12px }
+  .filters { gap: 2px 17px; font-size: 13px }
+  .filters button { padding-block: 7px }
+  .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 12px }
+  .product-title h3 { margin-top: 12px; font-size: 15px }
+  .product-finish { gap: 1px }
+  .product-finish > span { font-size: 11px }
+  .swatches.compact { margin: 0 -4px; width: calc(100% + 8px) }
+  .compact button { width: min(16.6%, 30px); height: 30px }
+  .compact button span { width: min(4.35vw,17px); height: min(4.35vw,17px) }
+  .catalog .more { margin-top: 34px }
+  .product-modal { width: 94%; max-height: 93dvh }
+  .product-modal .dialog-inside { display: block }
+  .product-view { min-height: 0; height: 40dvh; max-height: 460px }
+  .product-info { padding: 22px 20px 26px }
+  .product-info h2 { font-size: 28px; margin-bottom: 10px }
+  .product-info > p { font-size: 13px }
+  .product-info .eyebrow { margin-bottom: 10px }
+  .options { margin-top: 13px; padding-top: 14px; font-size: 14px }
+  .options .swatches { margin: 6px 0 4px -6px }
+  .options .swatches button { width: min(11vw,44px) }
+  .options .note { font-size: 11px }
+  .inquiry { margin-top: 12px; gap: 15px }
+  .angle-list { margin-bottom: 15px }
+  .gallery-control { bottom: 12px; right: 12px; left: 12px }
+  .full .product-view { max-height: none }
+}

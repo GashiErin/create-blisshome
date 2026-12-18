@@ -1,0 +1,31 @@
+{
+  "name": "create-blisshome",
+  "description": "Bliss Home Furniture, Vushtrri, Kosovë",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite",
+    "test": "npm run build && node tests/catalog.mjs"
+  },
+  "bin": "src/cli.js",
+  "files": [
+    "src",
+    "templates"
+  ],
+  "dependencies": {
+    "@fontsource-variable/epilogue": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "create-create-app": "^7.3.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^7.3.8"
+  }
+}

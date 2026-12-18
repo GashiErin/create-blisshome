@@ -1,0 +1,60 @@
+.projects { display: grid; grid-template-columns: 56% auto; background: #eeece5 }
+.project-image { position: relative; min-height: 45vw }
+.project-image .photo { position: absolute; inset: 0 }
+.project-info { padding: clamp(60px,7vw,140px) 5.7vw }
+.project-info h2 { margin-block: 42px 23px; letter-spacing: -.06em }
+.project-info p, .about-intro p, .faq p { color: #68675e }
+.project-info dl { margin-block: 42px; font: 14px var(--nav) }
+.project-info dl > div { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #0002 }
+.project-info dt { color: var(--muted) }
+.project-nav { display: flex; align-items: center; justify-content: space-between; font: 14px var(--nav) }
+.about { padding-block: var(--gap); display: flex; flex-direction: column; align-items: center }
+.about-intro { display: flex; flex-direction: column; align-items: center; text-align: center }
+.about-intro h2 { max-width: 14em; margin-block: 28px 24px; text-wrap: balance }
+.about-intro p { max-width: 39em }
+.about-intro .text-link { margin-top: 30px }
+.studio-images { display: grid; width: 100%; grid-template-columns: repeat(3,1fr); gap: 1.35vw; margin-top: 5vw }
+.studio-images img { width: 100%; aspect-ratio: .93; object-fit: cover }
+.studio-images button { position: relative; padding: 0 }
+.studio-images .round { position: absolute; inset: 0; margin: auto; height: 70px; width: 70px; backdrop-filter: blur(16px); color: white; background: #130c0336; padding-left: 4px }
+.tour { width: min(90vw, 49svh); background: #000 }
+.tour video { width: 100%; max-height: 90svh }
+.contact { display: grid; align-items: center; gap: 8vw; grid-template-columns: 1fr 1fr; padding-block: var(--gap); border-top: 1px solid var(--line) }
+.contact h2 { margin-block: 28px 30px; max-width: 10em; text-wrap: balance }
+.faq details { border-bottom: 1px solid var(--line) }
+.faq summary { display: flex; align-items: center; justify-content: space-between; padding: 25px 0; gap: 25px; font-size: clamp(17px, 1.36vw, 23px); letter-spacing: -.035em; line-height: 1.35 }
+.faq details[open] svg { transform: rotate(45deg) }
+.faq details p { margin: 0 24px 24px 0 }
+.footer { background: #0c191e; color: #f8f7f3; font: 14px/1.6 var(--nav) }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1.35fr .95fr .6fr; gap: 4vw; padding-block: 6vw }
+.footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: 9px }
+.footer-grid p { font: inherit }
+.footer-grid h3 { font-size: 13px; color: #abb1af; margin-bottom: 13px; letter-spacing: .01em }
+.footer-grid a, .fine-print a { display: inline-flex; align-items: center; gap: 7px }
+.footer-grid .map { margin-top: 4px }
+.footer-grid .footer-brand { width: 175px; margin-bottom: 16px }
+.footer :is(a, button):hover { color: #efce7a }
+.fine-print { display: flex; align-items: center; justify-content: space-between; padding-block: 23px; color: #cccecb; border-top: 1px solid #ffffff26; font-size: 12px }
+@media(max-width:1000px) {
+  .projects { grid-template-columns: 50% auto }
+  .project-info { padding-inline: var(--edge) }
+  .footer-grid { grid-template-columns: 1.25fr 1.25fr 1fr .8fr; gap: 24px; font-size: 13px }
+  .footer-grid .footer-brand { width: 142px }
+}
+@media(max-width:720px) {
+  .projects, .contact { grid-template-columns: 1fr }
+  .project-image { height: 80vw }
+  .project-info { padding-block: 36px }
+  .project-info h2 { margin-block: 24px 18px }
+  .project-info dl { margin-block: 25px; font-size: 13px }
+  .studio-images { grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 37px }
+  .studio-images img { aspect-ratio: .7 }
+  .studio-images > img:last-child { display: none }
+  .studio-images .round { height: 53px; width: 53px }
+  .contact { gap: 38px }
+  .faq summary { padding: 20px 0 }
+  .footer-grid { grid-template-columns: .9fr 1.1fr; gap: 42px 16px; padding-block: 55px; font-size: 12px }
+  .footer-grid .footer-brand { width: 122px }
+  .footer-grid h3 { margin-bottom: 5px; font-size: 12px }
+  .fine-print { font-size: 10px }
+}
