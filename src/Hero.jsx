@@ -45,7 +45,7 @@ export function Header({ categories, language, setLanguage, browse }) {
   const links = [
     ['ballina', t('Ballina', 'Home')],
     ['produktet', t('Produktet', 'Products')],
-    ['projektet', t('Projektet', 'Projects')],
+    ['lokacioni', t('Lokacioni', 'Location')],
     ['rreth-nesh', t('Rreth nesh', 'About us')],
     ['kontakt', t('Kontakti', 'Contact')]
   ]

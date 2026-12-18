@@ -21,6 +21,7 @@ The catalog needs no database or API key. A quote request opens an editable What
 
 ## Updating the site
 
+- The Google Maps pin is an approximate midpoint on the Vushtrri–Prishtina highway. Change `mapCoordinates` in `src/catalog.js` to update both the embedded map and its external link. When the showroom location is confirmed, update the temporary notice and iframe title in `src/Studio.jsx` in both languages.
 - `src/catalog.js` contains business links, category names, product copy and finishes. A product URL like `#produkt/door/1` points to an item and its zero-based photo position. Preserve the ID and photo order when editing existing items.
 - For a new photo gallery, use `installation` with the number of photos in the set. Store `id.webp`, `id-2.webp`, and subsequent numbered views in `public/images/`. Supply a 640-pixel-wide `id-card.webp` preview of the first photo. The optional bilingual retouch note applies only to that first view.
 - Product photos, color previews, vector logos and the showroom video are local files under `public/`. Each color set starts with the photographed finish. Additional swatches are simulations. Confirm available finishes with Bliss Home before promoting them as stock.

@@ -1,30 +1,24 @@
 import React, { useState } from 'react'
-import { ArrowUpRight, ArrowUp, MapPin, Play, Plus } from 'lucide-react'
-import { Action, Arrows, Modal, Photo, swipe, useText } from './ui'
-import { counter, directions, facebook, image, instagram, phone, secondaryPhone, tel, whatsapp } from './catalog'
+import { ArrowUpRight, ArrowUp, MapPin, Phone, Play, Plus } from 'lucide-react'
+import { Action, Modal, useText } from './ui'
+import { directions, facebook, image, instagram, mapEmbed, phone, secondaryPhone, tel, whatsapp } from './catalog'
 
-export function Projects() {
+export function Location() {
   const t = useText()
-  const [i, select] = useState(0)
-  const shots = ['atelier', 'atelier-2', 'atelier-3', 'atelier-4', 'atelier-5']
-  const change = delta => select((i + delta + shots.length) % shots.length)
-  return <section className="projects" id="projektet">
-    <div className="project-image" {...swipe(() => change(1), () => change(-1))}>
-      <Photo src={shots[i]} alt={'GB Showroom · ' + counter(i+1)}/>
-    </div>
-    <div className="project-info">
-      <span className="eyebrow">{t('Projektet', 'Projects')}</span>
-      <h2>GB Showroom</h2>
-      <p>{t('Në sallonin e fustaneve në Suharekë, një banak i lakuar pret vizitorët. Ulëset dhe tavolinat e ulëta krijojnë vende për t’u ndalur mes provave.',
-        'A curved reception desk welcomes visitors into this bridal showroom in Suharekë. Lounge seating and low tables offer a place to pause between fittings.')}</p>
-      <dl>
-        <div><dt>{t('Vendndodhja', 'Location')}</dt><dd>{t('Suharekë, Kosovë', 'Suharekë, Kosovo')}</dd></div>
-        <div><dt>{t('Dizajni', 'Design')}</dt><dd>VEGZA Design</dd></div>
-        <div><dt>{t('Punimi', 'Fabrication')}</dt><dd>Bliss Home</dd></div>
-      </dl>
-      <div className="project-nav">
-        <Arrows change={change}/>
-        <span aria-live="polite">{counter(i+1)} / {counter(shots.length)}</span>
+  return <section className="location" id="lokacioni" aria-labelledby="location-title">
+    <iframe id="projektet" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+      title={t('Lokacioni i përafërt në Google Maps', 'Approximate location on Google Maps')}
+      src={mapEmbed(t('sq', 'en'))} allowFullScreen />
+    <div className="location-info">
+      <span className="eyebrow">{t('Lokacioni', 'Location')}</span>
+      <h2 id="location-title">{t('Magjistralja Vushtrri–Prishtinë', 'Vushtrri–Prishtina highway')}</h2>
+      <p>{t('Harta tregon lokacionin e përafërt. Na telefononi për udhëzime deri te salloni.',
+        'The pin shows an approximate location. Call us for directions to the showroom.')}</p>
+      <div className="location-actions">
+        <Action href={directions} target="_blank" rel="noopener noreferrer">
+          {t('Hap në Google Maps', 'Open in Google Maps')}
+        </Action>
+        <a href={tel(phone)}><Phone size={16}/>{phone}</a>
       </div>
     </div>
   </section>
@@ -90,7 +84,7 @@ export function Contact({ categories, browse }) {
         <div><h3>{t('Salloni', 'Showroom')}</h3>
           <p>Magjistralja Prishtinë – Vushtrri<br/>Rr. Nazmi Zhegrova<br/>Stanofc, {t('Kosovë', 'Kosovo')}</p>
           <p>{t('Hënë – Shtunë', 'Mon – Sat')} &nbsp; 09:00–19:00</p>
-          <a className="map" href={directions} target="_blank" rel="noopener noreferrer"><MapPin size={15}/>{t('Hap hartën', 'Open map')}</a>
+          <a className="map" href="#lokacioni"><MapPin size={15}/>{t('Hap hartën', 'Open map')}</a>
         </div>
         <div><h3>{t('Produktet', 'Products')}</h3>
           {Object.entries(categories).map(([id, name]) => <button key={id} onClick={() => browse(id)}>{name}</button>)}

@@ -2,7 +2,10 @@ export const phone = '+383 48 805 807'
 export const secondaryPhone = '+383 44 805 807'
 export const tel = value => 'tel:' + value.replaceAll(' ', '')
 export const whatsapp = message => 'https://wa.me/38348805807?text=' + encodeURIComponent(message)
-export const directions = 'https://www.google.com/maps/search/?api=1&query=Bliss+Home+Furniture+Nazmi+Zhegrova+Stanofc+Kosovo'
+// Temporary midpoint on the Vushtrri–Prishtinë road. Replace with the showroom pin.
+const mapCoordinates = '42.73418,21.06844'
+export const directions = 'https://www.google.com/maps/search/?api=1&query=' + mapCoordinates
+export const mapEmbed = lang => `https://www.google.com/maps?q=${mapCoordinates}&z=12&hl=${lang}&output=embed`
 export const facebook = 'https://www.facebook.com/blisshome.ks/'
 export const instagram = 'https://www.instagram.com/blisshome.ks/'
 export const image = id => '/images/' + id + '.webp'

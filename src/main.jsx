@@ -4,7 +4,7 @@ import { catalog } from './catalog'
 import { Language } from './ui'
 import { Header, Hero } from './Hero'
 import { Catalog, Collections, ProductModal } from './Products'
-import { Projects, About, Contact } from './Studio'
+import { Location, About, Contact } from './Studio'
 import '@fontsource-variable/epilogue'
 import '@fontsource/poppins/latin-400.css'
 import './style.css'
@@ -63,7 +63,7 @@ function App() {
       <Hero items={items} openProduct={show}/>
       <Collections {...{items, categories, browse}} openProduct={show}/>
       <Catalog {...{items, categories, filter, setFilter}} openProduct={show}/>
-      <Projects />
+      <Location />
       <About />
     </main>
     <Contact categories={categories} browse={browse}/>

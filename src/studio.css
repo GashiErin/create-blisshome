@@ -1,13 +1,10 @@
-.projects { display: grid; grid-template-columns: 56% auto; background: #eeece5 }
-.project-image { position: relative; min-height: 45vw }
-.project-image .photo { position: absolute; inset: 0 }
-.project-info { padding: clamp(60px,7vw,140px) 5.7vw }
-.project-info h2 { margin-block: 42px 23px; letter-spacing: -.06em }
-.project-info p, .about-intro p, .faq p { color: #68675e }
-.project-info dl { margin-block: 42px; font: 14px var(--nav) }
-.project-info dl > div { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #0002 }
-.project-info dt { color: var(--muted) }
-.project-nav { display: flex; align-items: center; justify-content: space-between; font: 14px var(--nav) }
+.location { display: grid; grid-template-columns: 56% minmax(0,1fr); background: #eeece5 }
+.location iframe { display: block; width: 100%; height: 100%; min-height: 400px; border: 0 }
+.location-info { align-self: center; padding: clamp(60px,7vw,140px) var(--edge) }
+.location-info h2 { margin-block: 32px 22px; font-size: clamp(34px,3.75vw,72px); text-wrap: balance }
+.location-info p, .about-intro p, .faq p { color: #68675e }
+.location-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px 28px; margin-top: 32px }
+.location-actions a[href^="tel:"] { display: inline-flex; align-items: center; gap: 9px; font: 14px var(--nav) }
 .about { padding-block: var(--gap); display: flex; flex-direction: column; align-items: center }
 .about-intro { display: flex; flex-direction: column; align-items: center; text-align: center }
 .about-intro h2 { max-width: 14em; margin-block: 28px 24px; text-wrap: balance }
@@ -36,17 +33,16 @@
 .footer :is(a, button):hover { color: #efce7a }
 .fine-print { display: flex; align-items: center; justify-content: space-between; padding-block: 23px; color: #cccecb; border-top: 1px solid #ffffff26; font-size: 12px }
 @media(max-width:1000px) {
-  .projects { grid-template-columns: 50% auto }
-  .project-info { padding-inline: var(--edge) }
+  .location { grid-template-columns: 50% minmax(0,1fr) }
   .footer-grid { grid-template-columns: 1.25fr 1.25fr 1fr .8fr; gap: 24px; font-size: 13px }
   .footer-grid .footer-brand { width: 142px }
 }
 @media(max-width:720px) {
-  .projects, .contact { grid-template-columns: 1fr }
-  .project-image { height: 80vw }
-  .project-info { padding-block: 36px }
-  .project-info h2 { margin-block: 24px 18px }
-  .project-info dl { margin-block: 25px; font-size: 13px }
+  .location, .contact { grid-template-columns: 1fr }
+  .location iframe { min-height: 0; height: clamp(280px,77vw,390px) }
+  .location-info { padding-block: 36px }
+  .location-info h2 { margin-block: 24px 18px; font-size: clamp(30px,8.4vw,42px) }
+  .location-actions { margin-top: 24px }
   .studio-images { grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 37px }
   .studio-images img { aspect-ratio: .7 }
   .studio-images > img:last-child { display: none }

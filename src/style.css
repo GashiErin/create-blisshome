@@ -19,7 +19,7 @@
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 74px }
-.hero, .collection-main, .product-view, .project-image { touch-action: pan-y pinch-zoom }
+.hero, .collection-main, .product-view { touch-action: pan-y pinch-zoom }
 body, h1, h2, h3, p, dd, dl { margin: 0 }
 img, video { display: block; max-width: 100% }
 button, a { -webkit-tap-highlight-color: transparent; color: inherit; cursor: pointer; text-decoration: none }

@@ -12,6 +12,8 @@ async function visit(width, height) {
     viewport: { width, height }, hasTouch: width < 720, isMobile: width < 720, reducedMotion: 'reduce'
   })
   page.setDefaultTimeout(5000)
+  // The catalog tests check the embed URL without depending on external map tiles.
+  await page.route('https://www.google.com/maps?*', route => route.fulfill({ contentType: 'text/html', body: '<body></body>' }))
   page.on('pageerror', error => errors.push(error.message))
   page.on('response', response => {
     if (response.status() >= 400) errors.push(response.url() + ' ' + response.status())
@@ -19,6 +21,14 @@ async function visit(width, height) {
   await page.goto(url)
   await page.locator('.hero').waitFor()
   await page.evaluate(() => document.fonts.ready)
+  const location = page.locator('#lokacioni')
+  const map = new URL(await location.locator('iframe').getAttribute('src'))
+  const link = new URL(await location.locator('.action').getAttribute('href'))
+  assert.equal(map.origin, 'https://www.google.com')
+  assert.equal(map.searchParams.get('output'), 'embed')
+  assert.equal(map.searchParams.get('hl'), 'sq')
+  assert.ok(map.searchParams.get('q'))
+  assert.equal(map.searchParams.get('q'), link.searchParams.get('query'))
   return page
 }
 
@@ -127,10 +137,16 @@ async function checkNavigation() {
   await page.getByText('English', { exact: true }).click()
   await page.reload()
   await page.locator('html[lang=en] .hero').waitFor()
+  await page.locator('.desktop-links').getByRole('link', { name: 'Location' }).click()
+  await page.waitForURL('**/#lokacioni')
+  await page.locator('#lokacioni iframe[src*="hl=en"]').waitFor()
   for (const width of [1920, 1366, 1024, 900, 768, 720, 430, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 780 })
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width)
   }
+  await page.locator('.menu-toggle').click()
+  await page.locator('.mobile-links').getByRole('link', { name: 'Location' }).click()
+  await page.locator('.mobile-links').waitFor({ state: 'hidden' })
   await page.locator('.menu-toggle').click()
   await page.locator('.mobile-links summary').click()
   await page.locator('.mobile-links').getByRole('button', {name: 'Kitchens'}).click()
