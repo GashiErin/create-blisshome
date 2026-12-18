@@ -5,7 +5,7 @@ import { counter, image, phone, tel, whatsapp } from './catalog'
 
 export function Collections({ items, categories, browse, openProduct }) {
   const t = useText()
-  const [category, setCategory] = useState('doors')
+  const [category, setCategory] = useState(() => Object.keys(categories)[0])
   const [finish, setFinish] = useState(0)
   const current = items.find(item => item.category === category && item.finishes.length)
     || items.find(item => item.category === category)

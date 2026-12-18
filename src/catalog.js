@@ -10,8 +10,8 @@ export const counter = value => String(value).padStart(2, '0')
 
 export function catalog(t) {
   const categories = {
-    doors: t('Dyer të brendshme', 'Interior doors'),
     kitchens: t('Kuzhina', 'Kitchens'),
+    doors: t('Dyer të brendshme', 'Interior doors'),
     bedrooms: t('Dhoma gjumi', 'Bedrooms'),
     wardrobes: t('Ormanë', 'Wardrobes'),
     seating: t('Dhoma dite', 'Living rooms'),

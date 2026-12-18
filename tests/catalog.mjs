@@ -25,13 +25,20 @@ async function visit(width, height) {
 async function checkProducts() {
   const page = await visit(390, 844)
   await page.locator('.hero .action').tap()
-  await page.locator('.category-buttons button').last().tap()
+  const categories = page.locator('.category-buttons button')
+  assert.deepEqual(await categories.allTextContents(), [
+    '01Kuzhina', '02Dyer të brendshme', '03Dhoma gjumi', '04Ormanë',
+    '05Dhoma dite', '06Ambiente pune', '07Paradhoma'
+  ])
+  assert.equal(await categories.first().getAttribute('aria-pressed'), 'true')
+  await page.locator('.collection-main img[src$="kitchen-porcelain.webp"]').waitFor()
+  await categories.last().tap()
   await page.locator('.collection-preview .halls').waitFor()
   await page.waitForFunction(() => {
     const rect = document.querySelector('.collection-preview').getBoundingClientRect()
     return rect.top >= 68 && rect.bottom <= innerHeight
   })
-  await page.locator('.category-buttons button').first().tap()
+  await categories.nth(1).tap()
   await page.locator('.collection-row .swatches button').nth(1).tap()
   await page.locator('.collection-main img[src$="wide-olive.webp"]').waitFor()
   await page.locator('.collection-main').tap()
@@ -113,6 +120,8 @@ async function checkNavigation() {
   await popup.waitFor({ state: 'hidden' })
   await page.locator('.hero .action').click()
   await page.locator('.category-buttons button').nth(1).hover()
+  await page.locator('.collection-preview .doors').waitFor()
+  await page.locator('.category-buttons button').first().hover()
   await page.locator('.collection-preview .kitchens').waitFor()
   await page.locator('.lang > button').click()
   await page.getByText('English', { exact: true }).click()
