@@ -52,9 +52,15 @@
 .filters button:is(:hover,[aria-pressed=true]) { color: var(--ink) }
 .filters button[aria-pressed=true] { border-color: var(--ink) }
 .product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 48px 1.45vw }
+.product-grid[data-category=kitchens] { grid-template-columns: repeat(3, minmax(0,1fr)) }
+.product-grid:is([data-category=kitchens], [data-category=work], [data-category=seating]) .product-image { aspect-ratio: 1 }
 .product-title { width: 100%; text-align: left; display: block }
 .product-image { position: relative; aspect-ratio: 4/5; width: 100%; background: #eceae5; overflow: hidden }
 .product-image img { transition: transform .8s var(--ease) }
+.view-count {
+  position: absolute; bottom: 12px; left: 12px; display: flex; align-items: center; gap: 6px;
+  padding: 4px 10px; background: #201e19bc; color: white; border-radius: 20px; font: 12px var(--nav)
+}
 .product-image .round { width: 40px; height: 40px; bottom: 14px; right: 14px; opacity: 0; transform: translateY(6px); transition: transform .28s, opacity .28s }
 .product-title h3 { font-size: clamp(17px,1.34vw,23px); font-weight: 450; line-height: 1.37; letter-spacing: -.038em; margin-top: 17px }
 .product-title:is(:hover,:focus-visible) .round { transform: none; opacity: 1 }
@@ -74,8 +80,8 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
 }
 .dialog-inside .close { position: absolute; z-index: 2; top: 15px; right: 15px }
 .product-modal { width: min(92%,1260px) }
-.product-modal .dialog-inside { display: grid; grid-template-columns: 53% 47% }
-.product-view { position: relative; background: #ebe8e1; min-height: min(80vh,770px) }
+.product-modal .dialog-inside { display: grid; grid-template-columns: 53% 47%; container-type: inline-size }
+.product-view { position: relative; background: #ebe8e1; min-height: min(80vh,770px,calc(53cqw / var(--ratio, .75))) }
 .zoom { position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in }
 .zoom .photo img { object-fit: contain }
 .zoom .round { position: absolute; top: 15px; left: 15px }
@@ -86,6 +92,7 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
 .product-info .eyebrow { font-size: 10px; margin-bottom: 17px }
 .product-info h2 { font-size: clamp(32px, 3vw, 55px); margin-bottom: 15px }
 .product-info > p { font-size: 15px; color: #66645e }
+.product-info .retouch-note { font-size: 12px; margin-top: 12px }
 .options { border-top: 1px solid var(--line); padding-top: 21px; margin-top: 26px; font-size: 15px }
 .options > div > span { color: #93918b; margin-inline: 8px }
 .options .swatches { margin: 10px 0 7px -6px }
@@ -110,6 +117,7 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
   .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
 }
 @media(max-width:900px) {
+  .product-grid[data-category=kitchens] { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .collections { grid-template-columns: minmax(0,4fr) minmax(0,5fr) }
   .collection-row { flex-direction: column; align-items: flex-start; gap: 5px }
   .collection-row .swatches { margin-left: -5px }
@@ -141,6 +149,7 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
   .filters { gap: 2px 17px; font-size: 13px }
   .filters button { padding-block: 7px }
   .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 12px }
+  .view-count { bottom: 8px; left: 8px; font-size: 11px; padding: 3px 8px; gap: 4px }
   .product-title h3 { margin-top: 12px; font-size: 15px }
   .product-finish { gap: 1px }
   .product-finish > span { font-size: 11px }
@@ -150,7 +159,7 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
   .catalog .more { margin-top: 34px }
   .product-modal { width: 94%; max-height: 93dvh }
   .product-modal .dialog-inside { display: block }
-  .product-view { min-height: 0; height: 40dvh; max-height: 460px }
+  .product-view { min-height: 0; height: min(50dvh,calc(100cqw / var(--ratio, .75))); max-height: 460px }
   .product-info { padding: 22px 20px 26px }
   .product-info h2 { font-size: 28px; margin-bottom: 10px }
   .product-info > p { font-size: 13px }
@@ -163,4 +172,8 @@ dialog::backdrop { background: #16140fb5; backdrop-filter: blur(6px) }
   .angle-list { margin-bottom: 15px }
   .gallery-control { bottom: 12px; right: 12px; left: 12px }
   .full .product-view { max-height: none }
+}
+@media(max-width:520px) {
+  .product-grid[data-category=kitchens] { grid-template-columns: 1fr }
+  .product-grid[data-category=kitchens] .product-title h3 { font-size: 20px }
 }

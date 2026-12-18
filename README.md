@@ -22,6 +22,7 @@ The catalog needs no database or API key. A quote request opens an editable What
 ## Updating the site
 
 - `src/catalog.js` contains business links, category names, product copy and finishes. A product URL like `#produkt/door/1` points to an item and its zero-based photo position. Preserve the ID and photo order when editing existing items.
+- For a new photo gallery, use `installation` with the number of photos in the set. Store `id.webp`, `id-2.webp`, and subsequent numbered views in `public/images/`. Supply a 640-pixel-wide `id-card.webp` preview of the first photo. The optional bilingual retouch note applies only to that first view.
 - Product photos, color previews, vector logos and the showroom video are local files under `public/`. Each color set starts with the photographed finish. Additional swatches are simulations. Confirm available finishes with Bliss Home before promoting them as stock.
 - `src/Hero.jsx` contains navigation and the opening gallery. `src/Products.jsx` contains the previews, filters and product dialog. `src/Studio.jsx` contains the project, showroom and contact sections.
 - The original generator scaffold remains separate in `src/cli.js` and `templates/`. It does not run as part of the site.

@@ -67,7 +67,7 @@ function App() {
       <About />
     </main>
     <Contact categories={categories} browse={browse}/>
-    {selected && <ProductModal product={selected} close={closeProduct}
+    {selected && <ProductModal key={selected.id} product={selected} close={closeProduct}
       index={detail.index % selected.photos.length} setIndex={index => show(selected, index)}/>}
   </Language.Provider>
 }

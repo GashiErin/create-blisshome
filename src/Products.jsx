@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Expand, MessageCircle, Phone, Plus, Shrink } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Expand, Images, MessageCircle, Phone, Plus, Shrink } from 'lucide-react'
 import { Action, Arrows, Modal, Photo, Swatches, swipe, useText } from './ui'
 import { counter, image, phone, tel, whatsapp } from './catalog'
 
@@ -66,9 +66,16 @@ function ProductCard({ product, openProduct }) {
   const [selected, set] = useState(0)
   const finish = product.finishes[selected]
   return <article className="product">
-    <button className="product-title" onClick={() => openProduct(product, selected)}>
+    <button className="product-title" aria-label={product.title} onClick={() => openProduct(product, selected)}>
       <div className="product-image">
-        <Photo src={product.photos[selected]} alt={finish?.name || product.label} />
+        {product.card ? <picture className="photo">
+          <source media="(max-width: 720px), (max-width: 1900px) and (max-resolution: 1.5dppx)"
+            srcSet={image(product.card)} />
+          <img loading="lazy" decoding="async" src={image(product.photos[0])} alt={product.title} />
+        </picture> : <Photo src={product.photos[selected]} alt={finish?.name || product.title} />}
+        {product.angles.length > 0 && <span className="view-count" aria-hidden="true">
+          <Images size={15} />{product.angles.length}
+        </span>}
         <span className="round"><ArrowUpRight/></span>
       </div>
       <h3>{product.title}</h3>
@@ -94,7 +101,7 @@ export function Catalog({ items, categories, filter, setFilter, openProduct }) {
           <button key={key} aria-pressed={key === filter} onClick={() => { setFilter(key); expand(false) }}>{name}</button>)}
       </div>
     </div>
-    <div className="product-grid">
+    <div className="product-grid" data-category={filter}>
       {visible.map(product => <ProductCard product={product} key={product.id} openProduct={openProduct}/>)}
     </div>
     {all && !more && <Action className="more" onClick={() => expand(true)}
@@ -105,6 +112,8 @@ export function Catalog({ items, categories, filter, setFilter, openProduct }) {
 export function ProductModal({ product, index, setIndex, close }) {
   const t = useText()
   const [large, zoom] = useState(false)
+  // Size the viewer to its opening shot. Keep controls still when switching angles.
+  const [ratio, setRatio] = useState()
   const selected = index < product.finishes.length ? index : 0
   const finish = product.finishes[selected]
   const src = product.photos[index]
@@ -124,9 +133,11 @@ export function ProductModal({ product, index, setIndex, close }) {
   }, [index, count, product])
   return <Modal title={caption} close={large ? () => zoom(false) : close}
       className={'product-modal' + (large ? ' full' : '')} onKeyDown={onKey}>
-    <div className="product-view" {...swipe(() => change(1), () => change(-1))}>
+    <div className="product-view" style={{ '--ratio': ratio }} {...swipe(() => change(1), () => change(-1))}>
       <button className="zoom" aria-label={large ? t('Zvogëlo', 'Reduce') : t('Zmadho', 'Enlarge')} onClick={() => zoom(!large)}>
-        <Photo src={src} alt={caption} eager/>
+        <Photo src={src} alt={caption} eager onLoad={({currentTarget: img}) => {
+          if (!ratio) setRatio(img.naturalWidth / img.naturalHeight)
+        }}/>
         <span className="round">{large ? <Shrink size={19}/> : <Expand size={19}/>}</span>
       </button>
       {count > 1 && <div className="gallery-control"><Arrows change={change}/><span>{counter(index+1)} / {counter(count)}</span></div>}
@@ -135,6 +146,7 @@ export function ProductModal({ product, index, setIndex, close }) {
       <span className="eyebrow">{product.label}</span>
       <h2>{product.title}</h2>
       <p>{product.description}</p>
+      {index === 0 && product.note && <p className="retouch-note">{product.note}</p>}
       {finish && <div className="options">
         <div aria-live="polite">{t('Ngjyra', 'Finish')} <span> / </span> {finish.name}</div>
         <Swatches product={product} active={selected} select={setIndex}/>

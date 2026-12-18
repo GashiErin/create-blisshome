@@ -36,7 +36,7 @@ export function Action({ children, className = '', icon, ...props }) {
 }
 
 // Keep the old shot behind the new one until the new file is decoded.
-export function Photo({ src, alt, eager = false, className = '' }) {
+export function Photo({ src, alt, eager = false, className = '', onLoad }) {
   const [shot, setShot] = useState({ src })
   useEffect(() => {
     if (src === shot.src) return
@@ -49,7 +49,7 @@ export function Photo({ src, alt, eager = false, className = '' }) {
     return () => { live = false }
   }, [src, shot.src])
   return <span className={'photo ' + className}>
-    <img src={image(shot.src)} alt={alt} loading={eager ? 'eager' : 'lazy'} draggable={false} />
+    <img src={image(shot.src)} alt={alt} loading={eager ? 'eager' : 'lazy'} draggable={false} onLoad={onLoad} />
     {shot.previous && <img key={shot.previous} className="outgoing" alt="" draggable={false}
       src={image(shot.previous)} onAnimationEnd={() => setShot({ src: shot.src })}/>}
   </span>

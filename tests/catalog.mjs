@@ -50,16 +50,23 @@ async function checkProducts() {
   await page.locator('dialog[open]').waitFor({ state: 'hidden' })
   await page.locator('.more').click()
   const cards = page.locator('.product')
-  assert.equal(await cards.count(), 20)
+  assert.equal(await cards.count(), 44)
+  assert.equal(new Set(await cards.locator('h3').allInnerTexts()).size, await cards.count())
   let photos = 0
   let finishes = 0
+  let retouched = 0
   const popup = page.locator('dialog[open]')
   for (const card of await cards.all()) {
     const name = await card.locator('h3').innerText()
+    const cover = card.locator('.photo img').first()
+    await cover.scrollIntoViewIfNeeded()
+    await cover.evaluate(img => img.decode())
+    assert.ok(await cover.evaluate(img => img.naturalWidth >= 600), name)
     await card.locator('.product-title').click()
     await popup.waitFor()
     assert.equal(await popup.locator('h2').innerText(), name)
     const colors = popup.locator('.swatches button')
+    retouched += await popup.locator('.retouch-note').count()
     const samples = await colors.count()
     finishes += samples
     const count = Math.max(1, samples) + Math.max(0, (await popup.locator('.angle-list button').count()) - 1)
@@ -83,6 +90,8 @@ async function checkProducts() {
     await popup.locator('.close').click()
     await popup.waitFor({ state: 'hidden' })
   }
+  assert.equal(photos, 123)
+  assert.equal(retouched, 4)
   console.log('Checked ' + photos + ' product views and ' + finishes + ' finish selections.')
   await page.close()
 }
@@ -117,7 +126,24 @@ async function checkNavigation() {
   await page.locator('.mobile-links summary').click()
   await page.locator('.mobile-links').getByRole('button', {name: 'Kitchens'}).click()
   await page.locator('.filters [aria-pressed=true]').filter({hasText:'Kitchens'}).waitFor()
-  assert.equal(await page.locator('.product').count(), 5)
+  assert.equal(await page.locator('.product').count(), 12)
+  await page.getByRole('button', { name: 'White breakfast island', exact: true }).click()
+  await popup.locator('.angle-list button').last().click()
+  await page.waitForURL('**/#produkt/alpine/3')
+  await popup.locator('.zoom').click()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForURL('**/#produkt/alpine/0')
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await popup.waitFor({ state: 'hidden' })
+  await page.getByRole('button', { name: 'Kitchen with a grey peninsula', exact: true }).click()
+  await popup.locator('.retouch-note').waitFor()
+  await page.waitForFunction(() => {
+    const img = document.querySelector('dialog .product-view img')
+    return img?.naturalWidth && Math.abs(img.clientWidth / img.clientHeight - img.naturalWidth / img.naturalHeight) < .02
+  })
+  await page.keyboard.press('Escape')
+  await popup.waitFor({ state: 'hidden' })
   await page.locator('.studio-images button').click()
   await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2)
   await page.keyboard.press('Escape')
